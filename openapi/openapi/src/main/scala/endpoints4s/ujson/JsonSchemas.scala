@@ -318,7 +318,7 @@ trait JsonSchemas extends algebra.NoDocsJsonSchemas with TuplesSchemas {
   ): Record[t.Out] =
     new Record[t.Out] {
       val decoder = (json: ujson.Value) =>
-        recordA.decoder.decode(json) zip recordB.decoder.decode(json)
+        recordA.decoder.decode(json).zip(recordB.decoder.decode(json))
 
       val encoder = new Encoder[t.Out, ujson.Obj] {
 
