@@ -40,7 +40,7 @@ trait ChunkedJsonEntitiesTestSuite[T <: ChunkedJsonEntitiesTestApi] extends Clie
   ): Future[Seq[Either[String, B]]]
   def callStreamedEndpoint[A, B](
       endpoint: Endpoint[Chunks[A], B],
-      req: Source[A, _]
+      req: Source[A, ?]
   ): Future[B]
 
   "Decode chunks streamed by a server" in {

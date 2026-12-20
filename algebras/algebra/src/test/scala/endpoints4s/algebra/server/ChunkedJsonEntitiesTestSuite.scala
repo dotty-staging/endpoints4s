@@ -27,7 +27,7 @@ trait ChunkedJsonEntitiesTestSuite[T <: ChunkedJsonEntitiesTestApi] extends Endp
 
   def serveStreamedEndpoint[Req, Resp](
       endpoint: serverApi.Endpoint[serverApi.Chunks[Req], Resp],
-      logic: Source[Req, _] => Future[Resp]
+      logic: Source[Req, ?] => Future[Resp]
   )(
       runTests: Int => Unit
   ): Unit
@@ -88,7 +88,7 @@ trait ChunkedJsonEntitiesTestSuite[T <: ChunkedJsonEntitiesTestApi] extends Endp
     }
 
     "close connection in case of error" in {
-      val source: Source[serverApi.Counter, _] =
+      val source: Source[serverApi.Counter, ?] =
         Source((1 to 3).map(serverApi.Counter(_))).flatMapConcat {
           case serverApi.Counter(3) =>
             Source.failed(new Exception("Something went wrong"))

@@ -62,7 +62,7 @@ class ServerInterpreterTest
 
   def serveStreamedEndpoint[Req, Resp](
       endpoint: serverApi.Endpoint[serverApi.Chunks[Req], Resp],
-      logic: Source[Req, _] => Future[Resp]
+      logic: Source[Req, ?] => Future[Resp]
   )(
       runTests: Int => Unit
   ): Unit =

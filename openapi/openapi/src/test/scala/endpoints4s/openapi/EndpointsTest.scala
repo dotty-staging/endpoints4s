@@ -429,11 +429,11 @@ class EndpointsTest extends AnyWordSpec with Matchers with OptionValues {
       keys = List.fill(length)(Random.nextString(10))
       schema =
         keys
-          .foldLeft[Record[_]](emptyRecord)((schema, key) => schema.zip(field[Int](key)))
+          .foldLeft[Record[?]](emptyRecord)((schema, key) => schema.zip(field[Int](key)))
           .named("Resource")
       item = endpoint(
         get(path): Request[Unit],
-        ok(jsonResponse(schema)): Response[Record[_]]
+        ok(jsonResponse(schema)): Response[Record[?]]
       )
       docs = openApi(Info("test", "0.0.0"))(item)
       json = ujson.read(OpenApi.stringEncoder.encode(docs))

@@ -398,7 +398,7 @@ trait EndpointsWithCustomErrors
     * @param other Endpoint to redirect to
     * @param args Arguments to pass to the endpoint to generate its URL
     */
-  def redirect[A](other: => Endpoint[A, _])(args: A): Response[Unit] =
+  def redirect[A](other: => Endpoint[A, ?])(args: A): Response[Unit] =
     _ => Results.Redirect(other.call(args))
 
   /** Something that can be used as a Play request handler */

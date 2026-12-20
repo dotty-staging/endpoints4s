@@ -16,7 +16,7 @@ import scala.concurrent.Future
   */
 trait ChunkedEntities extends algebra.ChunkedEntities with EndpointsWithCustomErrors {
 
-  type Chunks[A] = Source[A, _]
+  type Chunks[A] = Source[A, ?]
 
   def textChunksRequest: RequestEntity[Chunks[String]] =
     chunkedRequestEntity(byteString => Right(byteString.utf8String))
