@@ -57,7 +57,7 @@ trait EndpointsWithCustomErrors[R[_]]
   val host: String
   val backend: SttpBackend[R, Any]
 
-  type SttpRequest = SRequest[_, Any]
+  type SttpRequest = SRequest[?, Any]
 
   /** A function that, given an `A` and a request model, returns an updated request
     * containing additional headers

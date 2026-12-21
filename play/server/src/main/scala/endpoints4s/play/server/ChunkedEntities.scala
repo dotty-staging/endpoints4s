@@ -15,7 +15,7 @@ trait ChunkedEntities extends EndpointsWithCustomErrors with algebra.ChunkedEnti
 
   import playComponents.executionContext
 
-  type Chunks[A] = Source[A, _]
+  type Chunks[A] = Source[A, ?]
 
   def textChunksRequest: RequestEntity[Chunks[String]] =
     chunkedRequestEntity(byteString => Right(byteString.utf8String))
@@ -35,7 +35,7 @@ trait ChunkedEntities extends EndpointsWithCustomErrors with algebra.ChunkedEnti
     _ => {
       Some(BodyParser.apply { _ =>
         Accumulator.source[ByteString].map { byteStrings =>
-          val source: Source[A, _] =
+          val source: Source[A, ?] =
             byteStrings.map(fromByteString).flatMapConcat {
               case Left(error)  => Source.failed(error)
               case Right(value) => Source.single(value)

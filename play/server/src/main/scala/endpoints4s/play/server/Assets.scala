@@ -88,7 +88,7 @@ trait Assets extends algebra.Assets with EndpointsWithCustomErrors {
     * @param isGzipped Whether `data` contains the gzipped version of the asset
     */
   case class Found(
-      data: Source[ByteString, _],
+      data: Source[ByteString, ?],
       contentLength: Option[Long],
       contentType: Option[String],
       isGzipped: Boolean

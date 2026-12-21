@@ -8,7 +8,7 @@ trait ChunkedEntitiesDocs extends algebra.ChunkedEntitiesDocs with ChunkedEntiti
   //#invocation
   import akka.stream.scaladsl.Source
 
-  val bytesSource: Source[Array[Byte], _] =
+  val bytesSource: Source[Array[Byte], ?] =
     Source.futureSource(logo(()))
 
   bytesSource.runForeach { bytes => println(s"Received ${bytes.length} bytes") }

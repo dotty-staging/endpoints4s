@@ -71,7 +71,7 @@ class AkkaHttpClientEndpointsTest
 
   def callStreamedEndpoint[A, B](
       endpoint: streamingClient.Endpoint[streamingClient.Chunks[A], B],
-      req: Source[A, _]
+      req: Source[A, ?]
   ): Future[B] =
     endpoint(req)
 

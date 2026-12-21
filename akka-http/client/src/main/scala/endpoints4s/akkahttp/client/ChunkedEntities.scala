@@ -14,7 +14,7 @@ import scala.concurrent.Future
 trait ChunkedEntities extends algebra.ChunkedEntities with EndpointsWithCustomErrors {
 
   //#stream-type
-  type Chunks[A] = akka.stream.scaladsl.Source[A, _]
+  type Chunks[A] = akka.stream.scaladsl.Source[A, ?]
   //#stream-type
 
   def textChunksRequest: RequestEntity[Chunks[String]] =

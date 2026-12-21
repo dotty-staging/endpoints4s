@@ -10,7 +10,7 @@ import sttp.model.{Method => SMethod}
   */
 trait Methods extends algebra.Methods {
 
-  type Method = SRequest[_, Any] => SRequest[_, Any]
+  type Method = SRequest[?, Any] => SRequest[?, Any]
 
   private def setMethod(method: SMethod): Method =
     _.copy(method = method: Identity[SMethod])
